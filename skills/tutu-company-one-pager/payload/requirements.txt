@@ -1,0 +1,13 @@
+# 弄懂公司一页纸 company-one-pager — 依赖清单
+#
+# 本技能包为 AI 助手指令型技能（prompt-based skill），核心运行依赖仅为：
+#   一个支持自定义指令/技能的 AI 助手（SeaWork / SeaWork / Claude / ChatGPT 等均可）
+#
+# 无 Python 运行时硬依赖。以下仅为可选项：
+#
+# [可选] 自行编写数据接口适配脚本时的常见依赖（按需安装，技能本身不需要）：
+# requests>=2.28
+#
+# [可选] 配置 HTTP 数据接口（config/config.json + 环境变量密钥 COMPANY_ONE_PAGER_API_KEY）。
+#        估值分位计算需 daily_basic 类端点支持按日期范围拉取历史序列；
+#        不配置时基于用户提供的资料 + 公开渠道检索运行（零配置可用）。

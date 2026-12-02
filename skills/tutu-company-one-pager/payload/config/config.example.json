@@ -1,0 +1,32 @@
+{
+  "$comment": "弄懂公司一页纸 配置模板。复制本文件为 config.json 后按需填写。密钥一律通过环境变量注入，禁止写入任何密钥明文。估值分位计算需要 daily_basic 类端点支持按日期范围拉取历史序列。",
+  "data_source": {
+    "mode": "manual",
+    "api": {
+      "base_url": "",
+      "api_key_env": "COMPANY_ONE_PAGER_API_KEY",
+      "auth_style": "bearer",
+      "timeout_seconds": 30,
+      "retry": 2,
+      "endpoints": {
+        "quote": "/quote?code={code}",
+        "income": "/financials/income?code={code}&years={years}",
+        "indicators": "/financials/indicators?code={code}&years={years}",
+        "daily_basic": "/daily-basic?code={code}&start={start}&end={end}",
+        "main_business": "/main-business?code={code}",
+        "holders": "/holders?code={code}",
+        "news": "/news?code={code}&days=90"
+      }
+    },
+    "public_sources": [
+      "公司投资者关系（IR）页面",
+      "交易所披露平台（上交所/深交所/港交所披露易/SEC EDGAR）",
+      "公司官方新闻稿与业绩公告"
+    ]
+  },
+  "output": {
+    "format": "html",
+    "directory": "./output",
+    "naming_pattern": "{公司名}_弄懂公司一页纸.html"
+  }
+}
